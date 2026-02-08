@@ -315,8 +315,8 @@ class VideoWarpEngine:
                 )
                 artboard.children.append(video_obj)
 
-            # Sort children by z_index for correct layering
-            artboard.children.sort(key=lambda c: c.z_index)
+            # Reverse JSON order so first child in JSON renders on top (last)
+            # artboard.children.reverse()
             return artboard
 
         raise ValueError("No artboard found in project JSON")
